@@ -1,397 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bhumika Kulkarni | Portfolio</title>
-  <style>
-    :root {
-      --primary: #ffb703;
-      --dark: #111;
-      --bg-light: #f9fafb;
-      --accent: #0077b6;
-      --bg-gradient: linear-gradient(135deg, #e3f2fd 0%, #f9fafb 100%); /* Fallback gradient */
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Poppins", sans-serif;
-    }
-
-    body {
-    
-      background: var(--bg-gradient); /* Fallback */
-      background-image: url('https://source.unsplash.com/featured/?technology,abstract'); /* New: Elegant background photo */
-      background-size: cover;
-      background-attachment: fixed;
-      background-position: center;
-      color: #333;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      transition: all 0.3s ease;
-      position: relative; /* For overlay */
-    }
-
-    /* New: Semi-transparent overlay for elegance and readability */
-    body::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.1); /* Subtle dark overlay */
-      z-index: -1; /* Behind content */
-    }
-
-    /* NAVBAR */
-    header {
-      background: var(--dark);
-      color: #fff;
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 5%;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    header h1 {
-      color: var(--primary);
-      font-size: 1.6rem;
-      letter-spacing: 1px;
-      transition: 0.3s;
-    }
-
-    header h1:hover {
-      color: #ffd166;
-      transform: scale(1.05);
-    }
-
-    nav ul {
-      display: flex;
-      gap: 1rem;
-      list-style: none;
-    }
-
-    nav ul li button {
-      background: transparent;
-      border: 2px solid var(--primary);
-      color: var(--primary);
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: 0.3s;
-    }
-
-    nav ul li button:hover,
-    nav ul li button.active {
-      background: var(--primary);
-      color: var(--dark);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-
-    /* CONTENT BOX */
-    .content {
-      max-width: 900px;
-      background: #fff;
-      margin-top: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-      padding: 2rem;
-      min-height: 420px;
-      animation: fadeIn 0.5s ease;
-      position: relative; /* Ensure it stays above overlay */
-      z-index: 1;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    section { display: none; }
-    section.active { display: block; }
-
-    h2 {
-      border-left: 5px solid var(--primary);
-      padding-left: 10px;
-      margin-bottom: 1rem;
-      color: var(--dark);
-      font-size: 1.6rem;
-    }
-
-    p, li { line-height: 1.7; font-size: 1rem; }
-
-    ul { margin-left: 1rem; }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: 0.3s;
-    }
-    a:hover {
-      color: var(--primary);
-      text-decoration: underline;
-    }
-
-    /* Cards */
-    .project-card, .cert-card {
-      background: var(--bg-light);
-      padding: 1rem 1.2rem;
-      border-radius: 10px;
-      margin-bottom: 1rem;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .project-card:hover, .cert-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 2rem;
-      background: var(--dark);
-      color: #fff;
-      width: 100%;
-      text-align: center;
-      padding: 1rem;
-      letter-spacing: 0.5px;
-      position: relative;
-      z-index: 1;
-    }
-
-    footer a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      header {
-        flex-direction: column;
-      }
-
-      .content {
-        margin-top: 1.5rem;
-        padding: 1.5rem;
-      }
-    }
-
-    /* Resume Download Button */
-    .download-btn {
-      display: inline-block;
-      background: var(--primary);
-      color: var(--dark);
-      padding: 0.7rem 1.2rem;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: 0.3s ease;
-      margin-top: 1.5rem;
-    }
-
-    .download-btn:hover {
-      background: #ffd166;
-      transform: translateY(-3px);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
-
-    /* Contact Form */
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-      background: var(--bg-light);
-      padding: 1.5rem;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      max-width: 500px;
-      margin: 1rem auto;
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 0.8rem;
-      border: 1.5px solid #ccc;
-      border-radius: 6px;
-      font-size: 1rem;
-      transition: 0.3s;
-    }
-
-    .contact-form input:focus,
-    .contact-form textarea:focus {
-      border-color: var(--primary);
-      outline: none;
-      box-shadow: 0 0 5px rgba(255,183,3,0.3);
-    }
-
-    .contact-form button {
-      background: var(--accent);
-      color: #fff;
-      padding: 0.8rem;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: 0.3s;
-    }
-
-    .contact-form button:hover {
-      background: var(--primary);
-      color: var(--dark);
-      transform: translateY(-2px);
-      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bhumika Kulkarni | Portfolio</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <!-- Header / Navbar -->
-  <header>
-    <h1>Bhumika Kulkarni</h1>
-    <nav>
-      <ul>
-        <li><button class="tab-btn active" data-target="home">Home</button></li>
-        <li><button class="tab-btn" data-target="about">About</button></li>
-        <li><button class="tab-btn" data-target="skills">Skills</button></li>
-        <li><button class="tab-btn" data-target="projects">Projects</button></li>
-        <li><button class="tab-btn" data-target="certifications">Certifications</button></li>
-        <li><button class="tab-btn" data-target="contact">Contact</button></li>
-      </ul>
-    </nav>
-  </header>
-
-  <!-- Content Container -->
+<header>
+  <h1>Bhumika Kulkarni</h1>
+  <nav>
+    <ul>
+      <li><button class="tab-btn active" data-target="home">Home</button></li>
+      <li><button class="tab-btn" data-target="about">About</button></li>
+      <li><button class="tab-btn" data-target="skills">Skills</button></li>
+      <li><button class="tab-btn" data-target="projects">Projects</button></li>
+      <li><button class="tab-btn" data-target="certifications">Certifications</button></li>
+      <li><button class="tab-btn" data-target="contact">Contact</button></li>
+    </ul>
+  </nav>
+</header>
+<main>
   <div class="content">
 
-    <!-- HOME -->
-    <section id="home" class="active">
-      <h2>Welcome!</h2>
-      <p>Hello, I'm <strong>Bhumika Kulkarni</strong> 👋</p>
-      <p>
-        A passionate <strong>Software Engineer</strong> in the making, driven by creativity and curiosity.
-        I specialize in <strong>Java, Python, Web Development</strong> and <strong>UI/UX Design</strong> — building digital products that are elegant, efficient, and user-focused.
-      </p>
-      <p style="margin-top:1rem;">
-        <a href="https://github.com/Bhu2003" target="_blank">💻 GitHub</a> |
-        <a href="https://www.linkedin.com/in/bhumika-kulkarni/" target="_blank">🔗 LinkedIn</a> |
-        <a href="mailto:bhumikask03@gmail.com">📧 Email Me</a>
-      </p>
-    
-  
-    <!-- ABOUT -->
-    <section id="about">
-      <h2>About Me</h2>
-      <p>
-        I’m currently pursuing my B.E. in <strong>Information Science and Engineering</strong> at <strong>Alva’s Institute of Engineering and Technology</strong> with a CGPA of 9.0.
-        I enjoy blending analytical thinking with creativity to design impactful software solutions.
-        My focus areas include backend development, automation testing, and intuitive user interface design.
-      </p>
-    </section>
+<!---------------- HOME ---------------->
+<section id="home" class="active">
+  <h2>Welcome!</h2>
+  <p>Hello, I'm <strong>Bhumika Kulkarni 👋</strong></p>
+  <p>
+    A passionate <strong>Software Engineer</strong> driven by creativity and curiosity.
+    I build digital products that are elegant, efficient, and user-focused.
+    I specialize in <strong>Java, Python, Web Development, and UI/UX Design</strong>.
+  </p>
 
-    <!-- SKILLS -->
-    <section id="skills">
-      <h2>Technical Skills</h2>
-      <ul>
-        <li><strong>Frontend:</strong> HTML, CSS, JavaScript</li>
-        <li><strong>Backend:</strong> Java, Python, SQL</li>
-        <li><strong>Tools:</strong> Git, Figma</li>
-      </ul>
-    </section>
+  <br>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-      <h2>Projects</h2>
+  <div class="social-links">
+    <a href="https://github.com/Bhu2003">GitHub</a>
+    <a href="https://www.linkedin.com/in/bhumika-kulkarni/">LinkedIn</a>
+    <a href="mailto:bhumikask03@gmail.com">Email Me</a>
+  </div>
+</section>
 
-      <div class="project-card">
-        <h3>Machine Failure Prediction</h3>
-        <p>Built a CNN-based predictive maintenance model to forecast equipment failures with optimized accuracy.</p>
-        <p><em>Tech Used:</em> Python, TensorFlow</p>
-        <a href="https://github.com/Bhu2003/Machine-failure-prediction" target="_blank">🔗 View on GitHub</a>
-      </div>
+<!---------------- ABOUT ---------------->
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+    I am currently pursuing a BE in Information Science and Engineering with a <strong>CGPA of 9.0</strong>.
+    I enjoy solving real-world problems using technology and developing meaningful and scalable solutions.
+  </p>
+</section>
 
-      <div class="project-card">
-        <h3>Event Management System</h3>
-        <p>Developed a web application for event registration, scheduling, and management using Python and MySQL.</p>
-        <p><em>Tech Used:</em> Python, MySQL, HTML, CSS</p>
-        <a href="https://github.com/Bhu2003/EVENTMANAGEMENT-SYSTEM-" target="_blank">🔗 View on GitHub</a>
-      </div>
+<!---------------- SKILLS ---------------->
+<section id="skills">
+  <h2>Skills</h2>
+  <p><strong>Programming:</strong> Java, Python, C</p>
+  <p><strong>Frontend:</strong> HTML, CSS, JavaScript</p>
+  <p><strong>Backend & DB:</strong> MySQL, XAMPP, phpMyAdmin</p>
+  <p><strong>Tools:</strong> Git, GitHub, Figma, VS Code</p>
+</section>
 
-      <div class="project-card">
-        <h3>Smart Street Light Prototype</h3>
-        <p>Designed a solar-powered, sensor-based smart street light system to reduce energy consumption.</p>
-      </div>
-    </section>
+<!---------------- PROJECTS ---------------->
+<section id="projects">
+  <h2>Projects</h2>
 
-    <!-- CERTIFICATIONS -->
-    <section id="certifications">
-      <h2>Certifications</h2>
-      <div class="cert-card">
-        <ul>
-          <li>🏆 <a href="https://trailhead.salesforce.com/" target="_blank">Salesforce Virtual Internship (2023)</a></li>
-          <li>🛡️ <a href="https://www.coursera.org/account/accomplishments" target="_blank">Cybersecurity – Coursera (2023)</a></li>
-          <li>💡 <a href="https://infyspringboard.onwingspan.com/web/en/page/home" target="_blank">Infosys Springboard (2024)</a></li>
-          <li>🤖 <a href="https://academy.uipath.com/" target="_blank">UiPath Automation (2023)</a></li>
-          <li>💻 <a href="https://www.codechef.com/certificates" target="_blank">CodeChef Programming (2024)</a></li>
-          <li>📊 <a href="https://nptel.ac.in/" target="_blank">NPTEL – Data Analytics (2024)</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-      <h2>Contact Me</h2>
-      <p>📧 Email: <a href="mailto:bhumikask03@gmail.com">bhumikask03@gmail.com</a></p>
-      <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/bhumika-kulkarni/" target="_blank">linkedin.com/in/bhumika-kulkarni</a></p>
-      <p>💻 GitHub: <a href="https://github.com/Bhu2003" target="_blank">github.com/Bhu2003</a></p>
-      <p>📍 Bangalore, Karnataka, India</p>
-    </section>
-
+  <div class="project-card">
+    <h3>🔹 Machine Failure Prediction</h3>
+    <p>
+      Predicts whether industrial machines will fail using CNN-based deep learning.
+      <br><a href="https://bhu2003.github.io/Machine-failure-prediction/" target="_blank">🔗 View Project</a>
+    </p>
   </div>
 
-  <footer>
-    <p>© 2025 <strong>Bhumika Kulkarni</strong> </p>
-  </footer>
+  <div class="project-card">
+    <h3>🔹 Event Management System</h3>
+    <p>
+      Web-based platform to register events and track participants using SQL CRUD operations.
+      <br><a href="https://bhu2003.github.io/EVENTMANAGEMENT-SYSTEM-/" target="_blank">🔗 View Project</a>
+    </p>
+  </div>
+</section>
 
-  <!-- JS: Tab Navigation -->
-  <script>
-    const buttons = document.querySelectorAll('.tab-btn');
-    const sections = document.querySelectorAll('section');
+<!---------------- CERTIFICATIONS ---------------->
+<section id="certifications">
+  <h2>Certifications</h2>
+  <p>✅ Salesforce Developer Virtual Internship</p>
+  <p>✅ Cybersecurity – Coursera</p>
+  <p>✅ Infosys Springboard</p>
+</section>
 
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        sections.forEach(sec => sec.classList.remove('active'));
+<!---------------- CONTACT ---------------->
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: <strong>bhumikask03@gmail.com</strong></p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/bhumika-kulkarni/">Click Here</a></p>
+</section>
 
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.target).classList.add('active');
-      });
-    });
-  </script>
+</div>
+</main>
+
+
+<footer>
+  © 2025 <strong>Bhumika Kulkarni</strong>
+</footer>
+
+<script>
+const buttons = document.querySelectorAll('.tab-btn');
+const sections = document.querySelectorAll('section');
+
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    buttons.forEach(b => b.classList.remove("active"));
+    sections.forEach(sec => sec.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.target).classList.add("active");
+  });
+});
+</script>
 
 </body>
 </html>
-
